@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b2b">
+<title>Para Daniel Antonio ♥</title>
+<style>
+:root{--navy:#101b2b;--navy2:#1b3045;--blue:#29465d;--teal:#477b78;--gold:#d8b46a;--cream:#f7f2e8;--ink:#263746}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Georgia,'Times New Roman',serif;color:var(--cream);background:radial-gradient(circle at 12% 12%,#34516a 0,transparent 34%),radial-gradient(circle at 88% 78%,#285b5b 0,transparent 32%),linear-gradient(135deg,#0c1726,#1d3044 55%,#101b2b);overflow-x:hidden}
+main{min-height:100vh;display:grid;place-items:center;padding:34px 16px 60px;position:relative}
+.glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 28%,#070e18a8 100%);z-index:0}
+.sparkles{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.sparkles i{position:absolute;width:4px;height:4px;border-radius:50%;background:#e7d09a;box-shadow:0 0 12px #e7d09a;animation:twinkle 3s infinite ease-in-out}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:1;transform:scale(1.5)}}
+.wrap{width:min(760px,100%);text-align:center;position:relative;z-index:1}
+.eyebrow{letter-spacing:.25em;text-transform:uppercase;font:600 11px Arial,sans-serif;color:#d9cba8}
+h1{font-size:clamp(2.25rem,7vw,4.4rem);font-weight:normal;line-height:1.1;margin:18px 0 12px;color:#f7f2e8}
+h1 em{color:#d8b46a;font-weight:normal}
+.intro{font:16px/1.7 Arial,sans-serif;color:#e2e8e8;max-width:590px;margin:0 auto 10px}
+.envelope-area{height:330px;display:grid;place-items:center;perspective:1100px;margin:8px auto 0}
+.envelope{width:min(360px,84vw);height:225px;position:relative;cursor:pointer;filter:drop-shadow(0 22px 28px #050a12aa);transition:transform .3s;isolation:isolate}
+.envelope:hover{transform:translateY(-4px)}
+.env-back{position:absolute;inset:0;background:linear-gradient(145deg,#e9e2d2,#c8c1af);border-radius:12px;z-index:0}
+.letter-peek{position:absolute;left:7%;width:86%;height:88%;bottom:7px;border-radius:8px;background:var(--cream);color:#24384a;padding:22px 15px;display:flex;align-items:flex-start;justify-content:center;text-align:center;font-size:20px;line-height:1.4;z-index:1;transition:transform 1s cubic-bezier(.2,.75,.25,1),z-index 0s .5s;box-shadow:0 0 12px #24384a20}
+.env-pocket{position:absolute;inset:0;background:linear-gradient(145deg,#477b78,#294f5c);clip-path:polygon(0 0,50% 53%,100% 0,100% 100%,0 100%);border-radius:10px;z-index:3}
+.env-flap{position:absolute;inset:0;background:linear-gradient(145deg,#6b9990,#345c68);clip-path:polygon(0 0,100% 0,50% 56%);transform-origin:top center;transform:rotateX(0deg);transition:transform .85s cubic-bezier(.2,.7,.2,1);z-index:4;backface-visibility:visible}
+.seal{position:absolute;z-index:5;left:50%;top:52%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:linear-gradient(145deg,#f0d99e,#b78e48);display:grid;place-items:center;color:#263b4b;font-size:25px;box-shadow:0 3px 10px #17263888;transition:opacity .25s}
+.envelope.open .env-flap{transform:rotateX(180deg);z-index:1}
+.envelope.open .seal{opacity:0}
+.envelope.open .letter-peek{transform:translateY(-142px);z-index:6;transition:transform 1s cubic-bezier(.2,.75,.25,1) .35s;box-shadow:0 12px 24px #0b152233}
+.hint{font:13px Arial,sans-serif;color:#d8d9d1;margin-top:-4px}
+.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+.control{border:1px solid #d8b46a;color:#f7f2e8;background:#ffffff10;padding:11px 18px;border-radius:30px;font:13px Arial,sans-serif;cursor:pointer;transition:.2s}
+.control:hover{background:#ffffff22;transform:translateY(-2px)}
+.letter-card{display:none;margin:24px auto 0;background:linear-gradient(145deg,#fbf8f0,#eee9dc);color:var(--ink);border:1px solid #d8b46a;border-radius:18px;padding:clamp(23px,5vw,44px);text-align:left;box-shadow:0 22px 60px #050a12aa;max-width:680px;animation:rise .9s ease both;position:relative;z-index:2}
+.letter-card.show{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
+.card-top{text-align:center;color:#55736d;font:11px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase}
+.letter-card h2{text-align:center;font-size:clamp(2rem,6vw,3.1rem);font-weight:normal;margin:12px 0 24px;color:#243b50}
+.letter-card p{font-size:18px;line-height:1.85;margin:0 0 16px}
+.signature{text-align:right;color:#55736d;font-style:italic;font-size:21px;line-height:1.6;margin-top:26px}
+.letter-card .controls{margin-top:24px}.letter-card .control{color:#29465d;border-color:#8d9c91;background:#e5e8df}.letter-card .control:hover{background:#d9e0d7}
+.footer{text-align:center;font:12px Arial,sans-serif;color:#d6d3c6;margin-top:24px}
+.heart{position:fixed;bottom:-42px;color:#d8b46a;pointer-events:none;animation:floatHeart linear forwards;z-index:8;text-shadow:0 0 12px #e8d39b88;user-select:none}
+@keyframes floatHeart{0%{transform:translate3d(0,0,0) rotate(-12deg) scale(.7);opacity:0}12%{opacity:.95}85%{opacity:.8}100%{transform:translate3d(var(--drift),-115vh,0) rotate(28deg) scale(1.25);opacity:0}}
+@media(max-width:480px){main{padding-top:28px}.envelope-area{height:300px}.envelope{height:205px}.letter-card p{font-size:16px}.intro{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="sparkles" id="sparkles"></div><div class="glow"></div>
+<main>
+<section class="wrap">
+<div class="eyebrow">Un detalle hecho con cariño y amor</div>
+<h1>Daniel Antonio mi gran amor,<br><em>esto es para ti</em></h1>
+<p class="intro">Preparé esta sorpresa porque quería regalarte un detalle que pudieras guardar en el corazón. A veces las palabras no alcanzan para expresar lo mucho que significas para mí. ❤️</p>
+<div class="envelope-area">
+  <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Abrir el sobre">
+    <div class="env-back"></div>
+    <div class="letter-peek">Unas palabras<br>que vienen de mi corazón ♥</div>
+    <div class="env-pocket"></div>
+    <div class="env-flap"></div>
+    <div class="seal">♥</div>
+  </div>
+</div>
+<div class="hint" id="hint">Hay algo especial esperando por ti</div>
+<div class="controls">
+  <button class="control" id="openBtn" type="button">Abre tu sorpresa ♥</button>
+  <button class="control" id="musicBtn" type="button">♫ Reproducir música</button>
+</div>
+<article class="letter-card" id="letter">
+  <div class="card-top">De mí para ti, con todo mi amor</div>
+  <h2>Para ti, GRAD con mucho amor</h2>
+  <p>Hay personas que llegan a nuestra vida y, sin hacer demasiado ruido, empiezan a ocupar un lugar muy especial. Tú eres una de esas personas para mí. Por eso quise prepararte este detalle: para recordarte que te quiero, que valoro tenerte cerca y que muchas de las cosas que compartimos significan más de lo que a veces digo o expreso.</p>
+  <p>Me gusta estar contigo, hablar, reírnos, compartir nuestros días y también esos momentos sencillos que no planeamos pero que terminan siendo los más bonitos. No necesito una ocasión especial para agradecerte, y hoy quise encontrar una forma diferente de hacerlo poniendo en practica lo que se de mi carrera.</p>
+  <p>También quiero decirte algo que toca una parte muy importante de mi corazón: el cariño que mi niña siente por ti. Ver cómo se expresa de ti y cómo te llama «Papá Antonio» expresando lo que representas para ella es algo que guardo con muchísimo amor. Gracias por cada gesto, por tu paciencia y por el cariño que le das a ella y a mi. Ese vínculo es muy valioso para mí.</p>
+  <p>No espero que todo sea perfecto entre nosotros pero si espero que en medio de las tormentas que pasemos nos sigamos eligiendo siempre, aprender el uno del otro, cuidarnos y construir recuerdos a nuestra manera. Quiero que disfrutes lo que tenemos, que nunca te falten motivos para sonreír y que sepas que eres alguien muy importante para nosotras.</p>
+  <p>Ojalá la vida nos regale muchos más momentos juntos, abrazos que reconforten y razones para seguir disfrutando de lo bonito que es estar cerca el uno del otro.</p>
+  <p>Esta carta es solo un pequeño detalle, pero detrás de ella hay mucho cariño y dos corazones que te quieren muchísimo.</p>
+  <div class="signature">Con todo mi amor,<br>Helen Karina Bolaños Contreras ♥</div>
+  <div class="controls"><button class="control" id="closeBtn" type="button">↩ Cerrar sobre</button></div>
+</article>
+<div class="footer">Un detalle especial, hecho para ti.</div>
+</section>
+</main>
+<script>
+const envelope=document.getElementById('envelope');
+const openBtn=document.getElementById('openBtn');
+const musicBtn=document.getElementById('musicBtn');
+const letter=document.getElementById('letter');
+const hint=document.getElementById('hint');
+let opened=false;
+function spawnHeart(){
+  const heart=document.createElement('span');
+  heart.className='heart';heart.textContent=['♥','♡','❤','✦'][Math.floor(Math.random()*4)];
+  heart.style.left=(Math.random()*100)+'vw';heart.style.fontSize=(15+Math.random()*23)+'px';
+  heart.style.animationDuration=(7+Math.random()*6)+'s';heart.style.setProperty('--drift',(Math.random()*150-75)+'px');
+  document.body.appendChild(heart);setTimeout(()=>heart.remove(),14000);
+}
+for(let i=0;i<8;i++)setTimeout(spawnHeart,i*450);
+setInterval(spawnHeart,850);
+let audioCtx=null,musicTimer=null,musicOn=false;
+const melody=[
+  [261.63,329.63,392.00],[293.66,349.23,440.00],
+  [329.63,392.00,493.88],[261.63,329.63,392.00],
+  [220.00,293.66,369.99],[246.94,329.63,392.00],
+  [261.63,329.63,392.00],[196.00,293.66,392.00]
+];
+function playTone(freq,when,duration,volume,type){
+  const osc=audioCtx.createOscillator(),gain=audioCtx.createGain(),filter=audioCtx.createBiquadFilter();
+  osc.type=type;osc.frequency.setValueAtTime(freq,when);
+  filter.type='lowpass';filter.frequency.setValueAtTime(1500,when);
+  gain.gain.setValueAtTime(0.0001,when);
+  gain.gain.exponentialRampToValueAtTime(volume,when+0.08);
+  gain.gain.exponentialRampToValueAtTime(0.0001,when+duration);
+  osc.connect(filter);filter.connect(gain);gain.connect(audioCtx.destination);
+  osc.start(when);osc.stop(when+duration+0.05);
+}
+function scheduleMusic(){
+  if(!musicOn||!audioCtx)return;
+  const now=audioCtx.currentTime;
+  melody.forEach((chord,i)=>{
+    const t=now+i*0.85;
+    // Gentle piano-like arpeggio with a soft sustained harmony.
+    chord.forEach((note,j)=>playTone(note,t+j*0.16,1.15,0.045,'triangle'));
+    playTone(chord[0]/2,t,1.9,0.018,'sine');
+  });
+  musicTimer=setTimeout(scheduleMusic,melody.length*850);
+}
+async function startMusic(){
+  try{
+    audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==='suspended')await audioCtx.resume();
+    if(audioCtx.state==='running'&&!musicOn){
+      musicOn=true;musicBtn.textContent='Ⅱ Pausar música';scheduleMusic();
+    }
+  }catch(e){
+    musicBtn.textContent='♫ Reintentar música';
+  }
+}
+async function stopMusic(){
+  musicOn=false;clearTimeout(musicTimer);
+  if(audioCtx&&audioCtx.state==='running')await audioCtx.suspend();
+  musicBtn.textContent='♫ Reproducir música';
+}
+musicBtn.addEventListener('click',async()=>{
+  if(!musicOn)await startMusic();else await stopMusic();
+});
+function openLetter(){
+  if(opened)return;
+  opened=true;
+  envelope.classList.add('open');
+  hint.textContent='Esta sorpresa está hecha especialmente para ti…';
+  openBtn.disabled=true;openBtn.style.opacity='.55';
+  startMusic();
+  setTimeout(()=>{
+    letter.classList.add('show');
+    letter.scrollIntoView({behavior:'smooth',block:'start'});
+    openBtn.style.display='none';
+  },1050);
+}
+async function closeLetter(){
+  letter.classList.remove('show');
+  envelope.classList.remove('open');
+  opened=false;
+  hint.textContent='El sobre está cerrado. Tu sorpresa seguirá aquí cuando quieras volver a leerla.';
+  openBtn.disabled=false;
+  openBtn.style.opacity='1';
+  openBtn.style.display='inline-block';
+  await stopMusic();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.getElementById('closeBtn').addEventListener('click',closeLetter);
+envelope.addEventListener('click',openLetter);
+envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter();}});
+openBtn.addEventListener('click',openLetter);
+const sparkles=document.getElementById('sparkles');
+for(let i=0;i<48;i++){const p=document.createElement('i');p.style.left=Math.random()*100+'%';p.style.top=Math.random()*100+'%';p.style.animationDelay=Math.random()*3+'s';sparkles.appendChild(p);}
+</script>
+</body>
+</html>
